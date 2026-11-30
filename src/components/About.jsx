@@ -23,18 +23,26 @@ const About = () => (
         className="text-white/90 text-base md:text-lg leading-relaxed md:pr-12 text-left "
       >
         <p>
-          You have found your way into a quiet space where I share my journey through monoprints and traditional printmaking. Though I’ve explored various mediums, this gallery focuses on the tactile and expressive nature of print-based works — where textures, layers, and marks tell their own stories.
+          You have found your way into a quiet space where I share my journey
+          through monoprints and traditional printmaking. Though I’ve explored
+          various mediums, this gallery focuses on the tactile and expressive
+          nature of print-based works — where textures, layers, and marks tell
+          their own stories.
         </p>
         <br />
         <p>
-          With a Bachelor’s and Master’s degree in Fine Arts (Printmaking), my practice is grounded in emotion, technique, and storytelling. 
-          </p>
-          <p>
-          I explore themes of movement, nature, and personal memory, allowing each piece to reflect moments both deeply personal and universally felt.
+          With a Bachelor’s and Master’s degree in Fine Arts (Printmaking), my
+          practice is grounded in emotion, technique, and storytelling.
+        </p>
+        <p>
+          I explore themes of movement, nature, and personal memory, allowing
+          each piece to reflect moments both deeply personal and universally
+          felt.
         </p>
         <br />
         <p>
-          Welcome to the garden of my creations — you may also consider this place as my gallery.
+          Welcome to the garden of my creations — you may also consider this
+          place as my gallery.
         </p>
       </motion.div>
     </div>
@@ -45,7 +53,6 @@ const About = () => (
       whileInView={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
       viewport={{ once: true }}
-
     >
       <img
         src="picture.JPG"
