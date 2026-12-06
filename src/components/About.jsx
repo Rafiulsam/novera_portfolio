@@ -55,7 +55,7 @@ const About = () => (
       viewport={{ once: true }}
     >
       <img
-        src="picture.JPG"
+        src="picture.avif"
         alt="About Me"
         className="h-full w-full relative translate-x-6 md:translate-x-20 rounded-l-3xl"
       />

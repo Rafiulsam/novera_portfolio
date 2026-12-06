@@ -16,7 +16,7 @@ const Contact = () => {
 
   useEffect(() => {
     const img = new Image();
-    img.src = "contact_background.JPG";
+    img.src = "contact_background.avif";
     img.onload = () => {
       setBgLoaded(true);
     };
@@ -56,7 +56,7 @@ const Contact = () => {
         <motion.div
           className={`absolute inset-x-0 -top-0 -bottom-0 bg-cover bg-center bg-no-repeat transition-[filter] duration-700 will-change-transform ${bgLoaded ? "blur-0" : "blur-md"}`}
           style={{
-            backgroundImage: "url('contact_background.JPG')",
+            backgroundImage: "url('contact_background.avif')",
             y: backgroundY,
             zIndex: 0,
           }}

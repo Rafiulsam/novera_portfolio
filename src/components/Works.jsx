@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { FaImages } from "react-icons/fa6";
+import { HiMiniArrowUpRight } from "react-icons/hi2";
 import { Link } from "react-router-dom";
 import worksData from "../data/worksData";
 import { optimizeImageUrl } from "../utils/optimizeImageUrl";
@@ -49,10 +49,6 @@ const Works = () => {
                 <Link
                   to={`/monoprints/${art.title.replace(/\s+/g, "-").toLowerCase()}`}
                 >
-                  <FaImages
-                    size={25}
-                    className="text-white absolute right-3 top-2"
-                  ></FaImages>
                   <img
                     src={optimizeImageUrl(art.coverImage)}
                     alt={art.title}
@@ -61,14 +57,20 @@ const Works = () => {
                     loading="lazy"
                     className="md:w-full md:h-full object-cover"
                   />
-                  <div className="hidden absolute bottom-0 left-0 w-full h-1/3 bg-[#003153] bg-opacity-75 text-gray-300 px-6 py-4 transition duration-200 opacity-0 group-hover:opacity-100 md:block pb-5">
-                    <h2 className="text-xl text-white font-semibold">
-                      {art.title}
-                    </h2>
-                    <p className="text-md text-gray-300">{art.series}</p>
-                    <p className="text-md text-gray-300 mt-5">
-                      Click to view more
-                    </p>
+                  <div className="hidden absolute bottom-0 left-0 w-full h-1/4 bg-[#003153] bg-opacity-75 text-gray-300 px-6 py-4 transition duration-200 opacity-0 group-hover:opacity-100 md:flex flex-col justify-end pb-5">
+                    <div>
+                      <h2 className="text-xl text-white font-semibold">
+                        {art.title}
+                      </h2>
+                      <p className="text-md text-gray-300">{art.series}</p>
+                      <p className="text-md text-gray-300 mt-5">
+                        Explore this series
+                      </p>
+                    </div>
+                    <HiMiniArrowUpRight
+                      size={20}
+                      className="text-white absolute right-3 bottom-3"
+                    ></HiMiniArrowUpRight>
                   </div>
                   {/* Mobile View */}
                   <div className="md:hidden bg-[#003153]  text-gray-300 px-6 py-4 flex flex-col justify-end ">
@@ -77,8 +79,12 @@ const Works = () => {
                     </h2>
                     <p className="text-md text-gray-300">{art.series}</p>
                     <p className="text-md text-gray-300 mt-5">
-                      Click to view more
+                      Explore this series
                     </p>
+                    <HiMiniArrowUpRight
+                      size={20}
+                      className="text-white absolute right-3 bottom-3"
+                    ></HiMiniArrowUpRight>
                   </div>
                 </Link>
               </motion.div>

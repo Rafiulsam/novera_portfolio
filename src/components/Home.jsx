@@ -8,11 +8,11 @@ const Home = () => {
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const backgroundY = useTransform(scrollYProgress, [0, 1], [0, 320]);
+  const backgroundY = useTransform(scrollYProgress, [0, 1], [0, 350]);
 
   useEffect(() => {
     const img = new Image();
-    img.src = "background.JPG";
+    img.src = "background.avif";
     img.onload = () => {
       setBgLoaded(true);
     };
@@ -22,13 +22,13 @@ const Home = () => {
     <section
       ref={sectionRef}
       id="home"
-      className="relative overflow-hidden h-[150dvh] text-white text-center"
+      className="relative overflow-hidden h-[130dvh] text-white text-center"
     >
       {/* Background Image */}
       <motion.div
         className={`absolute inset-x-0 -top-0 -bottom-0 bg-cover bg-center bg-no-repeat transition-[filter] duration-700 will-change-transform ${bgLoaded ? "blur-0" : "blur-md"}`}
         style={{
-          backgroundImage: "url('background.JPG')",
+          backgroundImage: "url('background.avif')",
           y: backgroundY,
           zIndex: 0,
         }}
