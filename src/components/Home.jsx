@@ -6,35 +6,36 @@ const Home = () => {
 
   useEffect(() => {
     const img = new Image();
-    img.src = "background.JPG";
+    img.src = "background.avif";
     img.onload = () => {
       setBgLoaded(true);
     };
   }, []);
 
   return (
-    <section id="home"
-      className="relative overflow-hidden h-[100dvh] md:min-h-screen flex items-center justify-center text-white text-center"
+    <section
+      id="home"
+      className="relative overflow-hidden h-[130dvh] text-white text-center"
     >
       {/* Background Image */}
       <div
         className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700 ${bgLoaded ? "blur-0" : "blur-md"}`}
         style={{
-          backgroundImage: "url('background.JPG')",
-          backgroundAttachment: 'fixed',
+          backgroundImage: "url('background.avif')",
+          backgroundAttachment: "fixed",
           zIndex: 0,
         }}
       />
 
       {/* Black Overlay */}
-      <div className="absolute inset-0 bg-black/30 z-10 h-full"/>
+      <div className="absolute inset-0 bg-black/30 z-10 h-full" />
 
       {/* Foreground Content */}
       <motion.div
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
-        className="relative z-20 px-4"
+        className="relative z-20 px-4 flex flex-col items-center justify-center h-lvh"
       >
         <h1
           className="text-8xl font-bold mb-4"
@@ -42,7 +43,9 @@ const Home = () => {
         >
           Hi, I'm Novera
         </h1>
-        <p className="text-xl text-gray-200">Narrating dreams and feelings through form and color.</p>
+        <p className="text-xl text-gray-200">
+          Narrating dreams and feelings through form and color.
+        </p>
       </motion.div>
     </section>
   );
