@@ -1,48 +1,40 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 const Home = () => {
   const [bgLoaded, setBgLoaded] = useState(false);
-  const sectionRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const backgroundY = useTransform(scrollYProgress, [0, 1], [0, 350]);
 
   useEffect(() => {
     const img = new Image();
-    img.src = "background.avif";
+    img.src = "background.JPG";
     img.onload = () => {
       setBgLoaded(true);
     };
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      id="home"
-      className="relative overflow-hidden h-[130dvh] text-white text-center"
+    <section id="home"
+      className="relative overflow-hidden h-[100dvh] md:min-h-screen flex items-center justify-center text-white text-center"
     >
       {/* Background Image */}
-      <motion.div
-        className={`absolute inset-x-0 -top-0 -bottom-0 bg-cover bg-center bg-no-repeat transition-[filter] duration-700 will-change-transform ${bgLoaded ? "blur-0" : "blur-md"}`}
+      <div
+        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700 ${bgLoaded ? "blur-0" : "blur-md"}`}
         style={{
-          backgroundImage: "url('background.avif')",
-          y: backgroundY,
+          backgroundImage: "url('background.JPG')",
+          backgroundAttachment: 'fixed',
           zIndex: 0,
         }}
       />
 
       {/* Black Overlay */}
-      <div className="absolute inset-0 bg-black/30 z-10 h-full" />
+      <div className="absolute inset-0 bg-black/30 z-10 h-full"/>
 
       {/* Foreground Content */}
       <motion.div
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, ease: "easeOut" }}
-        className="relative z-20 px-4  flex flex-col items-center justify-center h-lvh"
+        transition={{ duration: 1 }}
+        className="relative z-20 px-4"
       >
         <h1
           className="text-8xl font-bold mb-4"
@@ -50,9 +42,7 @@ const Home = () => {
         >
           Hi, I'm Novera
         </h1>
-        <p className="text-xl text-gray-200">
-          Narrating dreams and feelings through form and color.
-        </p>
+        <p className="text-xl text-gray-200">Narrating dreams and feelings through form and color.</p>
       </motion.div>
     </section>
   );

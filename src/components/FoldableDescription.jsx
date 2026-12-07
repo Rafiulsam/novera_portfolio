@@ -1,5 +1,5 @@
-import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const FoldableDescription = ({ description }) => {
   const [fold, setFold] = useState(true);
@@ -15,19 +15,18 @@ const FoldableDescription = ({ description }) => {
     });
 
   return (
-    <div className="text-neutral-800 mt-4 leading-relaxed space-y-4">
+    <div className="text-gray-800 mt-4 leading-relaxed space-y-4">
       {fold ? (
         <>
           <p>
-            {renderFormattedText(description[0].children)}{" "}
-            {description.length > 1 && (
-              <span
-                className="text-blue-600 cursor-pointer hover:underline"
-                onClick={() => setFold(false)}
-              >
-                See More
-              </span>
-            )}
+            {renderFormattedText(description[0].children)}
+            {" "}
+            {description.length > 1 && (<span
+              className="text-blue-600 cursor-pointer hover:underline"
+              onClick={() => setFold(false)}
+            >
+              See More
+            </span>)}
           </p>
         </>
       ) : (
