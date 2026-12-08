@@ -2,6 +2,7 @@ import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { TfiEmail } from "react-icons/tfi";
+import ParallaxBackground from "../components/ParallaxBackground";
 
 const Contact = () => {
   const [success, setSuccess] = useState("");
@@ -11,9 +12,13 @@ const Contact = () => {
   useEffect(() => {
     const img = new Image();
     img.src = "contact_background.avif";
-    img.onload = () => {
+    if (img.complete) {
       setBgLoaded(true);
-    };
+    } else {
+      img.onload = () => {
+        setBgLoaded(true);
+      };
+    }
   }, []);
 
   const handleOnSubmit = (e) => {
@@ -42,16 +47,12 @@ const Contact = () => {
 
   return (
     <>
-      <div className="h-[100dvh] md:min-h-screen text-white flex flex-col justify-center items-center relative overflow-hidden">
+      <div className="h-[100dvh] md:min-h-screen text-white flex flex-col justify-center items-center relative overflow-clip">
         {/* Background Image */}
-        <div
-          className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700 ${bgLoaded ? "blur-0" : "blur-md"}`}
-          style={{
-            backgroundImage: "url('contact_background.avif')",
-            backgroundAttachment: "fixed",
-            zIndex: 0,
-          }}
-        ></div>
+        <ParallaxBackground
+          imageUrl="contact_background.avif"
+          isLoaded={bgLoaded}
+        />
         {/* Black Overlay */}
         <div className="absolute inset-0 bg-black/30"></div>
         <motion.div

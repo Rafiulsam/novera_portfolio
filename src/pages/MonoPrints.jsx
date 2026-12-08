@@ -6,6 +6,7 @@ import "react-photo-view/dist/react-photo-view.css";
 import { useParams } from "react-router-dom";
 import FoldableDescription from "../components/FoldableDescription";
 import LoadingPage from "../components/LoadingPage";
+import ParallaxBackground from "../components/ParallaxBackground";
 import worksData from "../data/worksData";
 import { optimizeImageUrl } from "../utils/optimizeImageUrl";
 
@@ -23,9 +24,13 @@ const MonoPrints = () => {
   useEffect(() => {
     const img = new Image();
     img.src = "/monoprint_background.avif";
-    img.onload = () => {
+    if (img.complete) {
       setBgLoaded(true);
-    };
+    } else {
+      img.onload = () => {
+        setBgLoaded(true);
+      };
+    }
   }, []);
 
   const handleImageLoad = (e, index) => {
@@ -55,15 +60,12 @@ const MonoPrints = () => {
   return (
     <div>
       {/* Header */}
-      <section className="min-h-[30svh] md:min-h-[75svh] flex justify-end items-center overflow-hidden bg-center md:bg-top md:bg-contain bg-no-repeat relative">
+      <section className="min-h-[30svh] md:min-h-[75svh] flex justify-end items-center overflow-clip bg-center md:bg-top md:bg-contain bg-no-repeat relative">
         {/* Background Image */}
-        <div
-          className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700 ${bgLoaded ? "blur-0" : "blur-md"}`}
-          style={{
-            backgroundImage: "url('/monoprint_background.avif')",
-            backgroundAttachment: "fixed",
-          }}
-        ></div>
+        <ParallaxBackground
+          imageUrl="/monoprint_background.avif"
+          isLoaded={bgLoaded}
+        />
         {/* Black Overlay */}
         <div className="absolute inset-0 bg-black opacity-30" />
         <motion.div

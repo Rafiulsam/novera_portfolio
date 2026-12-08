@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import ParallaxBackground from "./ParallaxBackground";
 
 const Home = () => {
   const [bgLoaded, setBgLoaded] = useState(false);
@@ -7,25 +8,23 @@ const Home = () => {
   useEffect(() => {
     const img = new Image();
     img.src = "background.avif";
-    img.onload = () => {
+    if (img.complete) {
       setBgLoaded(true);
-    };
+    } else {
+      img.onload = () => {
+        setBgLoaded(true);
+      };
+    }
   }, []);
 
   return (
     <section
       id="home"
-      className="relative overflow-hidden h-[130dvh] text-white text-center"
+      className="relative overflow-clip h-[130dvh] text-white text-center"
+      // style={{ height: "calc(100% - 200lvh)" }}
     >
       {/* Background Image */}
-      <div
-        className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700 ${bgLoaded ? "blur-0" : "blur-md"}`}
-        style={{
-          backgroundImage: "url('background.avif')",
-          backgroundAttachment: "fixed",
-          zIndex: 0,
-        }}
-      />
+      <ParallaxBackground imageUrl="background.avif" isLoaded={bgLoaded} />
 
       {/* Black Overlay */}
       <div className="absolute inset-0 bg-black/30 z-10 h-full" />
